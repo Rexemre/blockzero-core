@@ -1480,7 +1480,7 @@ void BitcoinGUI::showEvent(QShowEvent *event)
 void BitcoinGUI::incomingTransaction(const QString& date, BitcoinUnit unit, const CAmount& amount, const QString& type, const QString& address, const QString& label, const QString& walletName)
 {
     // The balloon plays the system sound, so it is opt-in (default off)
-    if (!optionsModel || !optionsModel->getNotificationSound()) return;
+    if (!clientModel || !clientModel->getOptionsModel() || !clientModel->getOptionsModel()->getNotificationSound()) return;
 
     // On new transaction, make an info balloon
     QString msg = tr("Date: %1\n").arg(date) +
