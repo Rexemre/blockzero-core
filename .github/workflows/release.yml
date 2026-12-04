@@ -284,6 +284,9 @@ jobs:
       QT_ARCH: "win64_msvc2022_64"
       QT_PATH: "msvc2022_64"
       VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
+      # Optional SignPath Foundation code signing (set the secret + variables to enable;
+      # without them the signing steps below are skipped and the build is unchanged).
+      SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -425,6 +428,40 @@ jobs:
           Copy-Item "$PKG-setup.exe" "blockzero-windows-x64-setup.exe" -Force
           $h2 = (Get-FileHash "blockzero-windows-x64-setup.exe" -Algorithm SHA256).Hash.ToLower()
           "$h2  blockzero-windows-x64-setup.exe" | Out-File "blockzero-windows-x64-setup.exe.sha256" -Encoding ascii -NoNewline
+
+      - name: Upload unsigned installer for SignPath
+        if: ${{ env.SIGNPATH_API_TOKEN != '' }}
+        id: unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-setup
+          path: blockzero-${{ github.ref_name }}-windows-x64-setup.exe
+
+      - name: Sign installer with SignPath
+        if: ${{ env.SIGNPATH_API_TOKEN != '' }}
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORG_ID }}
+          project-slug: blockzero-core
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: setup-exe
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed
+
+      - name: Replace installer with signed one and refresh checksums
+        if: ${{ env.SIGNPATH_API_TOKEN != '' }}
+        run: |
+          $PKG = "blockzero-${env:GITHUB_REF_NAME}-windows-x64"
+          $signed = Get-ChildItem signed -Filter "*.exe" | Select-Object -First 1
+          if (-not $signed) { throw "SignPath returned no signed exe" }
+          Copy-Item $signed.FullName "$PKG-setup.exe" -Force
+          Copy-Item $signed.FullName "blockzero-windows-x64-setup.exe" -Force
+          foreach ($f in "$PKG-setup.exe", "blockzero-windows-x64-setup.exe") {
+            $h = (Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
+            "$h  $f" | Out-File "$f.sha256" -Encoding ascii -NoNewline
+          }
 
       - uses: softprops/action-gh-release@v2
         with:
