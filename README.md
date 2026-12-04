@@ -1,148 +1,80 @@
-# BLOCK ZERO
+# Block Zero (BLOZ) — CPU-mineable Bitcoin-style blockchain
 
-### **Mine with your CPU** — not a warehouse. **Start at Block Zero.**
+[![Latest release](https://img.shields.io/github/v/release/Rexemre/blockzero-core?include_prereleases&label=wallet)](https://github.com/Rexemre/blockzero-core/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/Rexemre/blockzero-core)](COPYING)
+[![Mainnet](https://img.shields.io/badge/mainnet-live-brightgreen)](https://explorer.bloz.org)
+[![Discord](https://img.shields.io/badge/chat-Discord-5865F2)](https://discord.gg/FbJzrwAU2W)
 
-**RandomX · CPU-only (no ASIC farms, no GPU edge) · Fair launch · Pure proof-of-work · No presale · No insiders · No premine**
+**Block Zero (BLOZ) is a proof-of-work cryptocurrency you mine with an ordinary CPU.** It is built on the Bitcoin Core v31 codebase and swaps SHA-256 for **RandomX**, so a laptop or desktop is competitive and ASIC/GPU farms get no head start. Fair launch, no premine, no presale. Windows, Linux and macOS wallet with built-in mining.
 
-Modern **Bitcoin Core v31**. **RandomX** runs on ordinary processors — laptop, desktop, home server — not industrial mining hardware.
-
-**👉 New here? [Join Discord →](https://discord.gg/FbJzrwAU2W)** · **🌐 [bloz.org](https://bloz.org)** · **⛏ [pool.bloz.org](https://pool.bloz.org)** · **🔍 [explorer.bloz.org](https://explorer.bloz.org)**
-
-> A second chance at **Bitcoin-style home mining**: open your wallet, point your
-> **CPU** at the network, and earn blocks. Same battle-tested Bitcoin Core engine —
-> but **RandomX** keeps **ASIC warehouses and GPU farms out**, so miners are people
-> with normal PCs, not datacenters.
-
-**Mainnet live** since 2026-06-06 · height **1726+** · seed `217.160.46.61:8210`
+**[Website](https://bloz.org)** · **[Explorer](https://explorer.bloz.org)** · **[Pool](https://pool.bloz.org)** · **[Bridge](https://bridge.bloz.org)** · **[Discord](https://discord.gg/FbJzrwAU2W)** · **[Telegram](https://t.me/+OQfWSKdVG8k3ZWRk)**
 
 ---
 
-## Why Block Zero (in 30 seconds)
+## Quick start
 
-| | **Block Zero** | Typical altcoin |
-|---|---|---|
-| **Launch** | Fair — mine from genesis | Presale, team allocation, VC |
-| **Mining** | Your **CPU only** — RandomX blocks ASICs & GPUs | ASIC farms or GPU pools |
-| **Codebase** | Modern **Bitcoin Core v31** | Fork-and-forget spaghetti |
-| **Insiders** | **None** | Founders, advisors, VCs |
+1. **Download the wallet** from the [latest release](https://github.com/Rexemre/blockzero-core/releases/latest)
+   - Windows: `blockzero-windows-x64-setup.exe` (one-click installer)
+   - Linux: `.AppImage` or `.tar.gz` (x64 and arm64)
+   - macOS (Apple Silicon): `macos-arm64.tar.gz`
+2. **Open the wallet, go to the *Mining* tab (Alt+5), press *Start mining*.** Mined coins arrive in the same wallet; the payout address is created for you.
 
----
-
-## Start in 3 steps
-
-1. **Wallet** — [How to Use the Wallet](https://github.com/Rexemre/blockzero-docs/blob/main/how-to-use-wallet.md)
-2. **Mine** — [How to Mine BLOZ](https://github.com/Rexemre/blockzero-docs/blob/main/how-to-mine.md)
-3. **Help** — [Discord](https://discord.gg/FbJzrwAU2W) · [FAQ](https://github.com/Rexemre/blockzero-docs/blob/main/faq.md)
+That is all you need. Want more control? Use [XMRig on the pool](https://github.com/Rexemre/blockzero-docs/blob/main/how-to-mine.md), [solo mining](https://github.com/Rexemre/blockzero-docs/blob/main/how-to-mine.md#pool-vs-solo--which-should-i-pick) with your own node, or build from source (below). Mining uses electricity and warms your computer; stop any time.
 
 ---
 
-## What Block Zero is
+## What is Block Zero?
 
-Block Zero is an **independent layer-1 blockchain** built on the **Bitcoin Core v31**
-codebase. It keeps everything that makes Bitcoin solid — the UTXO model, script,
-SegWit, Taproot, the wallet, the P2P network — and changes exactly one thing that
-matters for fairness: **how blocks are mined**.
+An independent layer-1 blockchain with its own genesis block, rules and coin (**BLOZ**). It keeps what makes Bitcoin solid — UTXO model, script, SegWit, Taproot, the wallet, the P2P network — and changes how blocks are mined.
 
-Instead of SHA-256 (which today only specialized ASIC machines can mine
-profitably), Block Zero uses **RandomX** proof-of-work — the same CPU-optimized
-algorithm used by Monero. RandomX is built to run fast on a normal computer's CPU
-and *badly* on ASICs and GPUs. The result:
+- **RandomX proof-of-work.** The CPU-optimized algorithm also used by Monero. It needs large fast memory and general-purpose instructions, which suits ordinary processors and is hostile to ASICs and GPUs.
+- **Fair launch.** Mined openly from block 1: no premine, no presale, no team allocation at launch. A share of every block (20 % by default, 10 % consensus minimum) goes to the publicly auditable [Development Fund](https://bloz.org/community/fund/).
+- **Bitcoin Core engine.** Tracks upstream Bitcoin Core v31 ([UPSTREAM.md](UPSTREAM.md)).
+- **Built-in mining.** The wallet downloads a checksum-verified XMRig build and mines to the official pool, or you point any RandomX miner at the pool or your node.
 
-- **Your everyday PC is competitive again.** No mining rig, no datacenter.
-- **No head start for anyone.** The chain was launched and mined openly from block 1 — no premine, no presale and no team allocation at launch. A fixed share of every block (20% by default, 10% consensus minimum) goes to the openly auditable [Development Fund](https://bloz.org/community/fund/), which pays contributors (103,268 BLOZ paid out so far, every payment published).
-- **Home mining again.** Download the node, start mining, earn blocks — when a normal computer was enough, before hashrate belonged to warehouses.
-
-This is **not** Bitcoin and not a token on someone else's chain. It is a fresh
-chain with its own genesis block, its own rules, and its own coin: **BLOZ**.
-
----
-
-## Why ASICs (and GPU farms) have no chance
-
-| | SHA-256 (Bitcoin today) | RandomX (Block Zero) |
-|---|---|---|
-| Best hardware | Purpose-built **ASIC** machines | A normal **CPU** |
-| Who can mine | Industrial farms | Anyone with a computer |
-| ASIC advantage | Enormous | Practically none — RandomX needs a CPU's large cache, fast memory and general-purpose instructions, which ASICs can't cheaply replicate |
-| GPU advantage | High | Low — RandomX is memory-hard and branch-heavy, hostile to GPUs |
-
-RandomX continuously executes randomized programs that depend on a multi-megabyte
-dataset in fast memory. A general-purpose CPU does this naturally; building an ASIC
-for it would essentially mean building a CPU. **That is the whole point** —
-mining stays in the hands of ordinary people.
-
----
-
-## Official links
-
-| | |
-|---|---|
-| **Website** | https://bloz.org |
-| **Pool** | https://pool.bloz.org |
-| **Explorer** | https://explorer.bloz.org |
-| **Bridge** | https://bridge.bloz.org |
-| **Discord** | https://discord.gg/FbJzrwAU2W |
-| **X (Twitter)** | https://x.com/Block_Zero_2009 |
-| **Full list** | [official-links.md](https://github.com/Rexemre/blockzero-docs/blob/main/official-links.md) |
-
----
+Block Zero is not Bitcoin and not a token on someone else's chain.
 
 ## Chain parameters
 
 | Property | Value |
 |---|---|
-| **Consensus engine** | Bitcoin Core v31 (UTXO, SegWit, Taproot) |
-| **Proof-of-work** | RandomX (CPU-friendly, ASIC/GPU-resistant) |
-| **Block time** | 10 minutes (target) |
-| **Difficulty retarget** | every **72 blocks** (~12 hours) — adapts quickly to hashrate |
-| **Initial block reward** | **50 BLOZ** |
-| **Halving** | every **210,000 blocks** (~4 years) |
-| **Maximum supply** | **21,000,000 BLOZ** |
-| **Coinbase maturity** | 100 blocks |
-| **Smallest unit** | 1 BLOZ = 100,000,000 base units (8 decimals) |
-| **Ticker** | **BLOZ** (mainnet) · **TBLOZ** (testnet) |
-| **Address prefix (bech32)** | `bz` (mainnet) · `tbz` (testnet) |
-| **P2P port** | 8210 (mainnet) · 18210 (testnet) |
-| **RPC port** | 8211 (mainnet) · 18211 (testnet) |
+| Consensus engine | Bitcoin Core v31 (UTXO, SegWit, Taproot) |
+| Proof-of-work | RandomX (CPU-friendly, ASIC/GPU-resistant) |
+| Block time | 10 minutes (target) |
+| Difficulty retarget | every **72 blocks** (~12 hours) |
+| Initial block reward | 50 BLOZ |
+| Halving | every 210,000 blocks |
+| Maximum supply | 21,000,000 BLOZ |
+| Coinbase maturity | 100 blocks |
+| Smallest unit | **rex** — 1 BLOZ = 100,000,000 rex (8 decimals) |
+| Ticker | BLOZ (mainnet) · TBLOZ (testnet; smallest unit trex) |
+| Address prefix (bech32) | `bz1…` (mainnet) · `tbz1…` (testnet) |
+| P2P / RPC port | 8210 / 8211 (mainnet) · 18210 / 18211 (testnet) |
+| Mainnet genesis | `44c1a8c852b3eda21966e1ddb6b0807e22488dffe8a270bf24bf1fa2d66c13bd` (2026-06-06 06:06:06 UTC) |
+| Testnet genesis | `7462293eec16a92c54a74362af6825688135e2955250024dcc3668ff4f55cfce` ([details](artifacts/genesis/testnet.json)) |
 
-### Emission
+Public seed: `217.160.46.61:8210`. Live chain data: [explorer.bloz.org](https://explorer.bloz.org).
 
-Block Zero mirrors Bitcoin's disciplined, predictable issuance: a fixed
-**21,000,000 BLOZ** cap, reached through halvings. Every 210,000 blocks the block
-reward halves (50 → 25 → 12.5 → …), so the supply curve and scarcity behave exactly
-like Bitcoin's — only the mining hardware is different.
+## Ways to mine
 
-### Genesis
+| Method | Best for | Guide |
+|---|---|---|
+| Wallet *Mining* tab | Beginners, one click | [How to use the wallet](https://github.com/Rexemre/blockzero-docs/blob/main/how-to-use-wallet.md) |
+| Pool with XMRig (`pool.bloz.org:3334`, algo `rx/blockzero`, 0 % pool fee, PPLNS) | Steady payouts, any CPU | [How to mine BLOZ](https://github.com/Rexemre/blockzero-docs/blob/main/how-to-mine.md) |
+| Solo with your own node | Running your own infrastructure | [Node guide](https://github.com/Rexemre/blockzero-docs/blob/main/node-guide.md) |
 
-- **Mainnet genesis:** `44c1a8c852b3eda21966e1ddb6b0807e22488dffe8a270bf24bf1fa2d66c13bd` (launch 2026-06-06 06:06:06 UTC)
-- **Testnet genesis:** `7462293eec16a92c54a74362af6825688135e2955250024dcc3668ff4f55cfce` (see [artifacts/genesis/testnet.json](artifacts/genesis/testnet.json))
+Do not mine inside WSL2: RandomX runs roughly 10× slower there.
 
----
+## Ecosystem
 
-## Start mining (mainnet)
-
-Mine **BLOZ** on the live mainnet — your CPU, your blocks.
-
-**Prebuilt binaries:** [Releases](https://github.com/Rexemre/blockzero-core/releases)
-(node `bitcoind`, CLI `bitcoin-cli`, and the GUI wallet `bitcoin-qt`)
-
-**One-click setup (Windows):**
-
-```powershell
-git clone https://github.com/Rexemre/blockzero-ops.git
-cd blockzero-ops\scripts\mainnet
-.\install-windows.ps1
-.\mine-mainnet.ps1 -Status   # sync to the public seed first
-.\mine-mainnet.ps1 -Pool     # pool mine (recommended)
-```
-
-**Public seed:** `217.160.46.61:8210` · **Block explorer:** https://explorer.bloz.org
-
-**GUI wallet (`bitcoin-qt`):** download from [Releases](https://github.com/Rexemre/blockzero-core/releases) — see **[How to Use the Wallet](https://github.com/Rexemre/blockzero-docs/blob/main/how-to-use-wallet.md)**. **Windows** (`windows-x64.zip`, extract first) and **macOS Apple Silicon** (`macos-arm64.tar.gz` or `install-macos.sh`). v1.0.0-rc10+ embeds the seed as a fixed peer; on older builds add `addnode=217.160.46.61:8210` to `bitcoin.conf` — see [blockzero-wallet](https://github.com/Rexemre/blockzero-wallet).
-
-Testnet (TBLOZ) remains available for development — see [blockzero-docs/quickstart-mining.md](https://github.com/Rexemre/blockzero-docs/blob/main/quickstart-mining.md#testnet-optional).
-
----
+| | |
+|---|---|
+| [Pool](https://pool.bloz.org) | RandomX pool, PPLNS, paid out automatically to your `bz1…` address |
+| [Explorer](https://explorer.bloz.org) | Blocks, transactions, addresses, network charts |
+| [Bridge](https://bridge.bloz.org) | Wrap BLOZ 1:1 into wBLOZ (BEP-20) on BNB Smart Chain and back |
+| [Staking](https://bloz.org/staking/) | Staking on bloz.org |
+| [Game Hub](https://bloz.org/games/) | Games on bloz.org, e.g. [Plappy](https://bloz.org/plappy/) |
+| [Fund transparency](https://bloz.org/community/fund/) | Income and payments of the development fund |
 
 ## Build from source
 
@@ -153,27 +85,20 @@ cmake -B build
 cmake --build build -j$(nproc) --target bitcoind bitcoin-cli bitcoin-qt
 ```
 
-See [doc/build-unix.md](doc/build-unix.md) and [doc/build-windows-msvc.md](doc/build-windows-msvc.md).
-
----
+See [doc/build-unix.md](doc/build-unix.md) and [doc/build-windows-msvc.md](doc/build-windows-msvc.md). Binary names (`bitcoind`, `bitcoin-cli`, `bitcoin-qt`) are kept from upstream.
 
 ## Repositories
 
 | Repo | Purpose |
 |------|---------|
-| **blockzero-core** (here) | Node, consensus, RandomX proof-of-work |
-| [blockzero-docs](https://github.com/Rexemre/blockzero-docs) | Guides, specs, status |
-| [blockzero-ops](https://github.com/Rexemre/blockzero-ops) | Mining scripts, seed node, explorer |
-| [blockzero-docs](https://github.com/Rexemre/blockzero-docs) | Documentation — start with [how-to-use-wallet.md](https://github.com/Rexemre/blockzero-docs/blob/main/how-to-use-wallet.md) |
-| [blockzero-wallet](https://github.com/Rexemre/blockzero-wallet) | Wallet doc hub |
-| [blockzero-bridge](https://github.com/Rexemre/blockzero-bridge) | wBLOZ bridge (BSC) |
+| **blockzero-core** (here) | Node, wallet, consensus, RandomX proof-of-work |
+| [blockzero-docs](https://github.com/Rexemre/blockzero-docs) | Guides, specs, FAQ, changelog |
+| [blockzero-ops](https://github.com/Rexemre/blockzero-ops) | Mining scripts, XMRig build, pool miner, seed/explorer runbooks |
+| [blockzero-wallet](https://github.com/Rexemre/blockzero-wallet) | Wallet quick reference |
+| [blockzero-bridge](https://github.com/Rexemre/blockzero-bridge) | BLOZ ↔ wBLOZ bridge contracts and relayer (BSC) |
 
----
+## Contributing and security
 
-## Status
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). Release history: [CHANGELOG.md](CHANGELOG.md).
 
-- **Mainnet — live.** Launched 2026-06-06 06:06:06 UTC. Public seed at `217.160.46.61:8210`, block explorer at [explorer.bloz.org](https://explorer.bloz.org).
-- **Official pool — live.** [pool.bloz.org](https://pool.bloz.org) · PPLNS · RandomX CPU mining.
-- Upstream baseline: Bitcoin Core v31.0 — see [UPSTREAM.md](UPSTREAM.md).
-
----
+*This is software documentation, not financial advice. Cryptocurrencies are volatile; mine and trade only what you can afford to lose.*
