@@ -182,6 +182,11 @@ bool OptionsModel::Init(bilingual_str& error)
         settings.setValue("fMinimizeToTray", false);
     fMinimizeToTray = settings.value("fMinimizeToTray").toBool() && m_show_tray_icon;
 
+    // Incoming-transaction notifications play the system sound; off by default
+    if (!settings.contains("fNotificationSound"))
+        settings.setValue("fNotificationSound", false);
+    m_notification_sound = settings.value("fNotificationSound").toBool();
+
     if (!settings.contains("fCheckForUpdates"))
         settings.setValue("fCheckForUpdates", true);
     m_check_updates = settings.value("fCheckForUpdates").toBool();
@@ -414,6 +419,8 @@ QVariant OptionsModel::getOption(OptionID option, const std::string& suffix) con
         return m_show_tray_icon;
     case MinimizeToTray:
         return fMinimizeToTray;
+    case NotificationSound:
+        return m_notification_sound;
     case CheckForUpdates:
         return m_check_updates;
     case MapPortNatpmp:
@@ -527,6 +534,10 @@ bool OptionsModel::setOption(OptionID option, const QVariant& value, const std::
     case MinimizeToTray:
         fMinimizeToTray = value.toBool();
         settings.setValue("fMinimizeToTray", fMinimizeToTray);
+        break;
+    case NotificationSound:
+        m_notification_sound = value.toBool();
+        settings.setValue("fNotificationSound", m_notification_sound);
         break;
     case CheckForUpdates:
         m_check_updates = value.toBool();

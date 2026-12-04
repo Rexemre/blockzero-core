@@ -1,5 +1,11 @@
 # Block Zero Changelog
 
+## v1.0.0-rc40 (2026-12-04)
+
+- **Silent incoming transactions.** The pop-up (with the system sound) for incoming
+  transactions, e.g. mining payouts, is now opt-in. Settings > Window >
+  "Notification sound for incoming transactions", off by default.
+
 ## v1.0.0-rc39 (2026-10-29)
 
 - **One-click address verification for bloz.org.** On bloz.org/community

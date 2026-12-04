@@ -50,6 +50,7 @@ public:
         StartAtStartup,         // bool
         ShowTrayIcon,           // bool
         MinimizeToTray,         // bool
+        NotificationSound,      // bool
         CheckForUpdates,        // bool
         MapPortNatpmp,          // bool
         MinimizeOnClose,        // bool
@@ -100,6 +101,7 @@ public:
     /* Explicit getters */
     bool getShowTrayIcon() const { return m_show_tray_icon; }
     bool getMinimizeToTray() const { return fMinimizeToTray; }
+    bool getNotificationSound() const { return m_notification_sound; }
     bool getCheckForUpdates() const { return m_check_updates; }
     bool getMinimizeOnClose() const { return fMinimizeOnClose; }
     BitcoinUnit getDisplayUnit() const { return m_display_bitcoin_unit; }
@@ -127,6 +129,7 @@ private:
     /* Qt-only settings */
     bool m_show_tray_icon;
     bool fMinimizeToTray;
+    bool m_notification_sound;
     bool m_check_updates{true};
     bool fMinimizeOnClose;
     QString language;

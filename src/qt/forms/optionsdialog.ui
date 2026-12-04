@@ -667,6 +667,16 @@
         </widget>
        </item>
        <item>
+        <widget class="QCheckBox" name="notificationSound">
+         <property name="toolTip">
+          <string>Show a pop-up with the system sound for every incoming transaction. Off by default, so mining payouts stay silent.</string>
+         </property>
+         <property name="text">
+          <string>Notification &amp;sound for incoming transactions</string>
+         </property>
+        </widget>
+       </item>
+       <item>
         <widget class="QCheckBox" name="minimizeOnClose">
          <property name="toolTip">
           <string>Minimize instead of exit the application when the window is closed. When this option is enabled, the application will be closed only after selecting Exit in the menu.</string>
