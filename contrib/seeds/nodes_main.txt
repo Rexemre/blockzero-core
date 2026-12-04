@@ -1,1 +1,6 @@
 217.160.46.61:8210 # Block Zero mainnet seed (bloz.org)
+65.109.28.202:8210 # community node (FI, Hetzner), listening + synced 2026-12-04
+51.75.117.211:8210 # community node (FR, OVH), listening + synced 2026-12-04
+51.158.36.94:8210 # community node (FR, Scaleway), listening + synced 2026-12-04
+51.158.252.22:8210 # community node (NL, Scaleway), listening + synced 2026-12-04
+148.135.203.245:8210 # community node (FI, Hostkey), listening + synced 2026-12-04
